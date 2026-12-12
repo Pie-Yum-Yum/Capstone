@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mystic Scribe Mage :: the game</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<div id="wrap">
+  <div id="header"></div>
+  <div id="nav"></div>
+  <div class="ticker" id="ticker"></div>
+
+  <div id="cols">
+    <div id="side"></div>
+
+    <div id="main">
+      <div id="gamenav"></div>
+      <h1 class="page">The Mystic Scribe Mage</h1>
+      <p><i>The Mystic Scribe Mage</i> is a first-person stealth horror game made in Unity. You're trapped in a dark building
+        with a creature that you can't fight, only run from. To get out you'll need to sneak, hide, and use spells you
+        draw yourself!</p>
+
+      <div class="note">
+        <b>the short version:</b> crouch, listen, draw spells with your mouse.
+      </div>
+
+      <h2 class="sub">the monster</h2>
+      <p>It walks on spider legs, and sometimes it switches to tentacles to haul itself along. Each leg finds its
+        own footing on whatever surface is nearby. It patrols the building and investigates anything it hears.
+        Once it's seen you, it keeps hunting the last place you were spotted long after you've gone.</p>
+      <p>Its eyesight is poor and its hearing is excellent. Sprinting is loud and crouching is quiet. Hiding spots
+        are your friend.</p>
+
+      <h2 class="sub">the spells</h2>
+      <p>Torn notebook pages are scattered around the level. Each page you find teaches you a spell. Press
+        <kbd>Esc</kbd> to open your spellbook and draw the glyph with your mouse. A gesture recogniser reads what
+        you drew, so it doesn't have to be perfect, but it does have to be close.</p>
+      <p>Every stroke uses ink. When you run out, the line stops wherever you are. Ink comes back slowly on its own,
+        up to about a third, and potions refill the rest. See all of them on the
+        <a href="spells.html">spellbook page</a>.</p>
+
+      <h2 class="sub">the look</h2>
+      <p>The whole game is rendered through an ASCII-character screen filter, so everything you see is made of
+        text glyphs. You can change how strong it is in the settings.</p>
+
+      <h2 class="sub" id="controls">controls</h2>
+      <table class="keys">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>move</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>sprint (loud!!)</td></tr>
+        <tr><td><kbd>Ctrl</kbd></td><td>crouch (quiet)</td></tr>
+        <tr><td><kbd>E</kbd></td><td>open doors, pick up pages</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>open / close the spellbook</td></tr>
+        <tr><td>mouse (in book)</td><td>draw a spell</td></tr>
+        <tr><td><kbd>C</kbd> / <kbd>X</kbd></td><td>cast / clear the page</td></tr>
+        <tr><td>left click</td><td>throw / use the readied spell</td></tr>
+        <tr><td>right click</td><td>cancel the readied spell</td></tr>
+        <tr><td><kbd>T</kbd></td><td>drink an ink potion</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>settings</td></tr>
+      </table>
+
+      <h2 class="sub">faq</h2>
+      <p><b>q: can i kill the monster?</b><br>a: no. :)</p>
+      <p><b>q: what happens if it catches me?</b><br>a: you get a death screen and go back to your last checkpoint.
+        Checkpoints save automatically as you go.</p>
+      <p><b>q: when can i play it?</b><br>a: soon! a download link will go up here when it's ready.</p>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+</div>
+<script src="../layout.js"></script>
+</body>
+</html>

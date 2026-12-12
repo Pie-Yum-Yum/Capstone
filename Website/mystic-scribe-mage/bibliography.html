@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mystic Scribe Mage :: annotated bibliography</title>
+<meta name="description" content="Resources that helped build The Mystic Scribe Mage, grouped by theme with an annotation for each theme.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<!--
+  HOW THIS PAGE WORKS
+  Each <div class="theme"> is one theme. The annotation (pink bar) describes the theme as a
+  whole: what the sources were, how you used them, and how they shaped the project.
+  Individual entries go in the <ul class="refs"> list below it, one <li> each, in your
+  citation style (APA / MLA / ...). They get a hanging indent automatically.
+  To add a theme, copy a whole <div class="theme"> block.
+-->
+<div id="wrap">
+  <div id="header"></div>
+  <div id="nav"></div>
+  <div class="ticker" id="ticker"></div>
+
+  <div id="cols">
+    <div id="side"></div>
+
+    <div id="main">
+      <div id="gamenav"></div>
+      <h1 class="page">annotated bibliography</h1>
+      <p class="lede">The resources that helped me build The Mystic Scribe Mage, grouped by theme.</p>
+
+      <div class="toc">
+        <b>themes</b>
+        <ol>
+          <li><a href="#engine">Unity &amp; C# development</a></li>
+          <li><a href="#gesture">gesture recognition</a></li>
+          <li><a href="#anim">procedural animation &amp; IK</a></li>
+          <li><a href="#shaders">shaders &amp; visual effects</a></li>
+          <li><a href="#audio">sound &amp; audio design</a></li>
+          <li><a href="#assets">art assets</a></li>
+          <!-- Extras removed
+          <li><a href="#ai">stealth design &amp; enemy AI</a></li>
+          
+          <li><a href="#process">project management &amp; process</a></li>
+          -->
+        </ol>
+      </div>
+
+      <div class="theme" id="engine">
+        <h2 class="sub">Unity &amp; C# development</h2>
+        <p class="annotation"><span class="fill">Official documentation and tutorials I relied on throughout the
+          project for the engine itself: the Unity Manual and Scripting API, the AI Navigation (NavMesh) package,
+          URP, and TextMesh Pro. Describe how you used them: as day-to-day reference, to learn a system from
+          scratch, to debug, etc.</span></p>
+        <ul class="refs">
+          <li><span class="fill">Unity Technologies. (2025). <i>Unity Manual / Scripting API</i> (Version 6000.x). [URL]</span></li>
+          <li><span class="fill">Unity Technologies. (year). <i>AI Navigation package documentation</i>. [URL]</span></li>
+          <li><span class="fill">Author. (year). <i>Title of tutorial / video</i>. Site. [URL]</span></li>
+        </ul>
+      </div>
+
+      <!--<div class="theme" id="ai">
+        <h2 class="sub">stealth design &amp; enemy AI</h2>
+        <p class="annotation"><span class="fill">Talks, articles and games that shaped how the monster hunts:
+          patrol / investigate / chase states, a short vision cone, hearing-based detection, and "searching the
+          last known position" behaviour, inspired by games like Alien: Isolation. Explain which ideas you
+          borrowed and how you adapted them.</span></p>
+        <ul class="refs">
+          <li><span class="fill">Author. (year). <i>Title of GDC talk / article on stealth AI</i>. [URL]</span></li>
+          <li><span class="fill">Developer. (year). <i>Game title</i> [Video game]. Publisher.</span></li>
+        </ul>
+      </div>-->
+
+      <div class="theme" id="gesture">
+        <h2 class="sub">gesture recognition</h2>
+        <p class="annotation"><span class="fill">The research behind the spell-drawing system. The $P point-cloud
+          recognizer is the basis of how drawings are matched to spells: resampling, normalising, and comparing
+          point clouds against recorded samples. Describe how you implemented it and what you changed (e.g. the
+          stroke-count penalty and your score threshold).</span></p>
+        <ul class="refs">
+          <li><span class="fill">Vatavu, R.-D., Anthony, L., &amp; Wobbrock, J. O. (2012). Gestures as point clouds:
+            A $P recognizer for user interface prototypes. <i>Proceedings of ICMI '12</i>. <a target="_blank" href="https://depts.washington.edu/acelab/proj/dollar/pdollar.html">https://depts.washington.edu/acelab/proj/dollar/pdollar.html</a></span></li>
+          
+        </ul>
+      </div>
+
+      <div class="theme" id="anim">
+        <h2 class="sub">procedural animation &amp; inverse kinematics</h2>
+        <p class="annotation"><span class="fill">Resources for making the monster walk without keyframed
+          animation: foothold raycasting, step triggers, CCD and two-bone IK solvers, pole targets, and
+          stretching tentacles. Note which tutorials got you started and where you went beyond them.</span></p>
+        <ul class="refs">
+          <li><span class="fill">Author. (year). <i>Procedural spider / IK tutorial</i>. [URL]</span></li>
+          <li><span class="fill">Author. (year). <i>CCD inverse kinematics explanation</i>. [URL]</span></li>
+        </ul>
+      </div>
+
+      <div class="theme" id="shaders">
+        <h2 class="sub">shaders &amp; visual effects</h2>
+        <p class="annotation"><span class="fill">Sources for the game's look: the ASCII post-processing filter and
+          glyph atlas, the dissolve effect for burnt objects, the sloshing ink-jar HUD, and the spell map shader.
+          Describe what you learned about HLSL and URP rendering.</span></p>
+        <ul class="refs">
+          <li><span class="fill">Author. (year). <i>ASCII shader tutorial / article</i>. [URL]</span></li>
+          <li><span class="fill">Author. (year). <i>Dissolve shader tutorial</i>. [URL]</span></li>
+        </ul>
+      </div>
+
+      <div class="theme" id="audio">
+        <h2 class="sub">sound &amp; audio design</h2>
+        <p class="annotation"><span class="fill">Where the sound effects came from.</span></p>
+        <ul class="refs">
+          <li>Pixabay royalty free stock images and sounds <a target="_blank" href="https://pixabay.com/">https://pixabay.com/</a></li>
+        </ul>
+      </div>
+
+      <div class="theme" id="assets">
+        <h2 class="sub">art assets</h2>
+        <p class="annotation"><span class="fill">Third-party models, textures and skyboxes used in the game, 
+          </span></p>
+        <ul class="refs">
+          <li><span class="fill"><i>SkySeries Freebie</i> [Skybox asset]. Unity Asset Store. <a target="_blank" href="https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633">https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633</a></span></li>
+          <li><span class="fill">PolyClem. <i>Asset pack used for the level props / banners</i> [3D models]. <a target="_blank" href="https://polyclem.itch.io/magic-props">https://polyclem.itch.io/magic-props</a></span></li>
+        </ul>
+      </div>
+
+      <!--
+      <div class="theme" id="process">
+        <h2 class="sub">project management &amp; process</h2>
+        <p class="annotation"><span class="fill">Anything that helped you plan, scope, playtest or stay on track:
+          course materials, advice from your advisor, articles on scoping solo projects, playtesting guides.</span></p>
+        <ul class="refs">
+          <li><span class="fill">Author. (year). <i>Title</i>. [URL]</span></li>
+        </ul>
+      </div>-->
+    </div>
+  </div>
+
+  <div id="footer"></div>
+</div>
+<script src="../layout.js"></script>
+</body>
+</html>

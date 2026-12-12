@@ -133,6 +133,7 @@ MonoBehaviour:
   dissolveClip: {fileID: 0}
   dissolveVolume: 0.8
   dissolveSoundMaxDistance: 20
+  deleteObjAfter: 1
 --- !u!114 &9187604415327043512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,7 +150,7 @@ MonoBehaviour:
   finalPingClip: {fileID: 8300000, guid: 9ed4ffce1080c82478313c324b116ee7, type: 3}
   pingVolume: 1
   pingMinDistance: 2
-  pingMaxDistance: 30
+  pingMaxDistance: 60
 --- !u!54 &6866536401948735116
 Rigidbody:
   m_ObjectHideFlags: 0

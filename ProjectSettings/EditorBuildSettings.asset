@@ -10,7 +10,7 @@ EditorBuildSettings:
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/MainMenu.unity
-    guid: c6fa0991566b42c408947ba5a32b7036
+    guid: c93c8df3c645af24e8aab2024735c0b9
   - enabled: 0
     path: Assets/DevScene.unity
     guid: 1c8f74aee9c826242994c3529fee6e0e

@@ -40,7 +40,7 @@ public class Lure : MonoBehaviour
     private IEnumerator SoundEmmit()
     {
         float duration = 3f;
-        float size = 10f;
+        float size = 30f;
         SoundManager.Instance?.EmitSound(transform.position, size, duration);
         PlayPing(pingClip);
         yield return new WaitForSeconds(5f);

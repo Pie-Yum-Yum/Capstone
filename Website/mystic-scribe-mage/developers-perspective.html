@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mystic Scribe Mage :: developer's perspective</title>
+<meta name="description" content="How The Mystic Scribe Mage was built: architecture, systems, timeline and technical challenges.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<!--
+  Grey italic text (class="fill") is placeholder: swap in your own words.
+  Want more depth? Copy this file (e.g. dev-spell-system.html), keep one section,
+  expand it, and link to it from the matching section below.
+-->
+<div id="wrap">
+  <div id="header"></div>
+  <div id="nav"></div>
+  <div class="ticker" id="ticker"></div>
+
+  <div id="cols">
+    <div id="side"></div>
+
+    <div id="main">
+      <div id="gamenav"></div>
+      <h1 class="page">developer's perspective</h1>
+      <p class="lede">How The Mystic Scribe Mage was put together, and how it grew from one idea into a
+        playable game.</p>
+
+      <div class="toc">
+        <b>on this page</b>
+        <ol>
+          <li><a href="#idea">the idea</a></li>
+          <li><a href="#tools">tools &amp; tech</a></li>
+          <li><a href="#architecture">architecture at a glance</a></li>
+          <li><a href="#systems">the core systems</a></li>
+          <li><a href="#timeline">how it grew</a></li>
+          <li><a href="#challenges">problems &amp; how I solved them</a></li>
+          <li><a href="#result">the end result</a></li>
+        </ol>
+      </div>
+
+      <h2 class="sub" id="idea">1. the idea</h2>
+      <p>The starting point was an idea I have always wanted to do, a magic horror game where you draw the spells. As an avid fan of high fantasy and spell slinging,
+        This was a dream game for me.  
+      </p>
+      <p>
+        The main magic system was heavily inspired by the show <i>Witch Hat Atelier </i> which I was watching at the time. I wanted to combine this spell drawing genre
+        with horror, and decided to go with an <i>Alien Isolation</i> approach to horror, where the monster is un-killable and hunts you, but is usually never a direct threat.
+      </p>
+      <p>
+        This was all the orional idea, and of course I didn't finish the game, but the framework and gameplay mechanics are all present. 
+      </p>
+      <div class="figure-slot">[ early sketch / concept art / pitch slide ]</div>
+
+      <h2 class="sub" id="tools">2. tools &amp; tech</h2>
+      <table class="keys">
+        <tr><td>engine</td><td>Unity 6 (6000.5), Universal Render Pipeline</td></tr>
+        <tr><td>language</td><td>C#</td></tr>
+        <tr><td>AI movement</td><td>Unity AI Navigation (NavMesh)</td></tr>
+        <tr><td>shaders</td><td>custom HLSL: ASCII post-process, dissolve, ink-jar UI, spell map</td></tr>
+        <tr><td>Art Assets</td><td>MagicaVoxel</td></tr>
+        <tr><td>Code IDE</td><td>Visual Studio Code</td></tr>
+        <tr><td>Drawing Recognizer</td><td>$P Point-Cloud recognizer</td></tr>
+        <!--<tr><td>other</td><td><span class="fill">modelling / art / audio tools, version control, task tracking...</span></td></tr>-->
+      </table>
+
+      <h2 class="sub" id="architecture">3. architecture at a glance</h2>
+      <p>The game is built from a handful of systems that talk to each other through small, focused
+        connections. Here's the big picture:</p>
+<pre class="code">
+  PLAYER ──footsteps/speed──> SoundManager ──"sounds"──> MonsterAI
+    │                                                   (patrol / investigate / chase)
+    │ Esc                                                     │ catches player
+    v                                                         v
+  Spellbook ──strokes──> GestureRecognizer ($P)          DeathScreen
+    │  (costs ink)             │ best match                   │
+    v                          v                              v
+  InkManager            SpellEffectManager ──> SpellCaster   GameSaveManager
+                                              ├ Fireball ──> burns Flammable
+                                              ├ Lure ──────> emits sounds
+                                              ├ Lock ──────> locks a door
+                                              └ Eye ───────> SpellMap
+
+  GameSaveManager <──── every ICheckpointSaveable (doors, pages, ink, map...)
+</pre>
+
+      <h2 class="sub" id="systems">4. the core systems</h2>
+
+      <p><b>Spell drawing &amp; recognition.</b> When the book is open, the player's mouse strokes are captured
+        and painted onto an ink texture on the page. When they cast, the strokes go to a <b>$P point-cloud
+        gesture recogniser</b>. It resamples the drawing to 32 points, normalises its scale and position, and
+        compares it against recorded sample drawings of each spell. The closest match wins if it scores above a
+        threshold. I built a small in-editor recorder so I could draw new samples and save them as JSON for easy spell creation.</p>
+<pre class="code">
+<span class="c">// roughly how a drawing gets scored</span>
+points  = Resample(strokes, 32)       <span class="c">// same number of points every time</span>
+points  = Normalize(points)           <span class="c">// scale + centre, so size/position don't matter</span>
+for each spell sample:
+    dist  = CloudDistance(points, sample)
+    score = 1 - dist / 0.15
+best = highest score  →  cast it if score ≥ 0.7, otherwise fizzle
+</pre>
+
+      <p><b>Ink economy.</b> Drawing costs ink in proportion to the length of the line. If you run out
+        mid-stroke, the stroke is cut off right there. Passive regen stops at 35% so potions stay valuable. A
+        pixel-art jar in the HUD shows your ink level, using a custom shader that sloshes the ink when you move
+        or turn.</p>
+
+      <p><b>Monster AI.</b> A NavMesh-driven state machine with three states: <i>Patrol</i>, <i>Investigate</i>
+        and <i>Chase</i>. Ten times a second it checks proximity, a short vision cone, and "sound events" that
+        the player (and the Lure spell) emit. Faster movement makes a bigger sound radius. After losing sight of
+        the player it keeps chasing for a while from memory, then searches the last known position. Patrol
+        zones switch on and off with distance to keep it nearby and to keep the game running fast. This also keeps the Monster nearby the player at all times, without giving 
+      it direct knowledge of the players location</p>
+
+      <p><b>Procedural animation.</b> The monster's legs aren't keyframed. Each leg raycasts for a foothold and
+        takes a step when its foot drifts too far from where it should be. Spider legs use a CCD IK chain with a
+        pole target, and tentacle legs aim and stretch a single mesh. The creature switches between the two
+        "rigs" at random (a normal leg or a tenticle), and its body sways and breathes using Perlin noise.</p>
+
+      <p><b>Checkpoints &amp; saving.</b> Anything that needs to remember its state (doors, collected pages, ink,
+        potions, the explored map) implements one small interface, <code>ICheckpointSaveable</code>. The save
+        manager collects them all into a single JSON file, so adding a new saveable object never means editing
+        the save manager.</p>
+
+      <p><b>Rendering.</b> The whole game is drawn through an ASCII post-processing shader, using a glyph atlas
+        baked by a custom editor tool. Burnt objects use a dissolve shader. The Eye spell's map is baked from a
+        horizontal physics slice of the level, then revealed in a shader as you explore.</p>
+
+      <p><b>Audio &amp; feedback.</b> Footsteps adapt to walking, sprinting and crouching. Door sounds are
+        tied to the door's swing. The pen scratch follows your drawing speed. The monster has state-based
+        ambience and stingers.</p>
+
+      <h2 class="sub" id="timeline">5. how it grew</h2>
+      <ol class="timeline">
+        <li><span class="when"><b>idea &amp; pitch.</b></span>Early Game design idea and pivots</li>
+        <li><span class="when"><b>first prototype.</b></span> Player movement,
+          the first monster AI, drawing and recognising gestures.</li>
+        <li><span class="when"><b>core loop works.</b></span> Notebook pages unlock spells. Fireball,
+          Lure and Lock affect the world. Checkpoint saves.</li>
+        <li><span class="when"><b>ink.</b></span> Spells get a cost, and the HUD ink jar is added.</li>
+        <li><span class="when"><b>tutorial.</b></span> Interact prompts and tutorial hint zones.</li>
+        <li><span class="when"><b>first audio pass.</b></span> Footsteps, doors, spellbook and monster.</li>
+        <li><span class="when"><b>polish.</b></span> Spell fizzle effect, regen cap, page-turn and dissolve sounds.</li>
+        <li><span class="when"><b>potions &amp; book buttons.</b></span> Ink potions, on-book Cast/Clear buttons.</li>
+        <li><span class="when"><b>eye spell.</b></span> The baked level map and reveal-as-you-explore.</li>
+        <li><span class="when"><b>death Screen.</b></span> Restart from checkpoint, restart level, or quit.</li>
+        <li><span class="when"><b>final pass.</b></span> Final playtesting and polish.</li>
+        <li><span class="when"><b>end of quater preperations.</b></span> Poster design, website creation (what you're reading right now &hearts;), presentation.</li>
+        
+      </ol>
+      <!--<p>More detail on each step is in the <a href="devlog.html">devlog</a>.</p>-->
+
+      <h2 class="sub" id="challenges">6. problems &amp; how I solved them</h2>
+      <p><b>UI scrambled by the ASCII filter.</b> The Cast/Clear buttons were meant to sit in world space on the
+        3D book, but the ASCII post-process turned them into unreadable glyphs. I fixed it by putting them on an
+        overlay canvas and projecting the book's 3D position onto the screen every frame, so they look attached
+        but skip the filter.</p>
+      <p><b>A monster that got stuck.</b> When the player stood somewhere the NavMesh couldn't reach, the monster
+        froze. Now it detects unreachable paths and moves to a different patrol zone instead.</p>
+      <p><b>Spell Detection.</b> The initial spell detection system used a similar $p point algorithm, that measured strokes in order, which I was not aware of and caused
+      many issues with spell casting. I read into how the algorithm worked more on a deeper level and figured out the differences between all of them, and which
+      one would be better for this project, and ended up making a switch.</p>
+
+      <h2 class="sub" id="result">7. the end result</h2>
+      <p>All main featues for the game are complete and a vertical slice is playable from start to end! A sort of demo level if you will</p>
+      <div class="figure-slot">[ final gameplay screenshot or a short gif ]</div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+</div>
+<script src="../layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>home &#9825;</title>
+<meta name="description" content="My little corner of the web: about me, my projects, and my capstone game The Mystic Scribe Mage.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  Anything in <span class="fill">...</span> is placeholder text: swap in your own words
+  (you can delete the span tags too once it's real text).
+-->
+<div id="wrap">
+  <div id="header"></div>
+  <div id="nav"></div>
+  <div class="ticker" id="ticker"></div>
+
+  <div id="cols">
+    <!-- LEFT: filled in by layout.js -->
+    <div id="side"></div>
+
+    <!-- MIDDLE -->
+    <div id="main">
+
+      <div class="win">
+        <div class="win-title">Welcome!<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <p style="margin-top:0"><b>hi hi, welcome to my site!</b> &#10023;</p>
+          <p style="margin-bottom:0">Right now the main thing here is my capstone game,
+            <a href="mystic-scribe-mage/"><b>The Mystic Scribe Mage</b></a>. Go take a look!</p>
+        </div>
+      </div>
+
+      <div class="win" id="about">
+        <div class="win-title">About Me<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <div class="profile">
+            <!-- to use a picture: upload it (e.g. img/me.png) and replace the text below with
+                 <img src="img/me.png" alt="me"> -->
+            <div class="avatar">picture<br>goes here when i get one</div>
+            <div>
+              <dl class="facts">
+                <dt>name</dt>      <dd><span class="fill">Mickey!</span></dd>
+                <dt>pronouns</dt>  <dd><span class="fill">She/Her</span></dd>
+                <dt>from</dt>      <dd><span class="fill">somewhere cozy (Washington, USA)</span></dd>
+                <dt>studying</dt>  <dd><span class="fill">game design? computer science? Who really knows anymore</span></dd>
+                <dt>i make</dt>    <dd><span class="fill">games and art and stuff</span></dd>
+              </dl>
+            </div>
+          </div>
+          <p style="margin-bottom:0"><span class="fill">Always looking to meet cool and new people! I love playing videogames, recordning cassette's, 
+            playing MTG, and playing with my kitty cat Koumei (from warframe).
+          </span></p>
+        </div>
+      </div>
+
+      <div class="win" id="projects">
+        <div class="win-title">My Projects<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <a class="project" href="mystic-scribe-mage/">
+            <span class="thumb">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M10 52 Q48 22 88 50 M10 53 Q50 78 90 53" fill="none" stroke="#6a3e9a" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="49" cy="51" r="11" fill="none" stroke="#c266a7" stroke-width="5"/>
+              </svg>
+            </span>
+            <span>
+              <h3>The Mystic Scribe Mage</h3>
+              <p>My capstone project! A first-person stealth horror game made in Unity 6. You sneak past a
+                many-legged monster and cast spells by drawing them with your mouse.</p>
+              <span class="go">&rarr; overview, devlog, spellbook &amp; screenshots</span>
+            </span>
+          </a>
+          <!-- copy this block for another project, and change "todo" to remove the faded look -->
+          <div class="project todo">
+            <span class="thumb">&#10023;</span>
+            <span>
+              <h3>next project</h3>
+              <p><span class="fill">something new goes here someday...</span></p>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="win" id="likes">
+        <div class="win-title">Things I Like (subject to change on a whim)<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <ul>
+            <li><span class="label">games:</span> <span class="fill">Deadlock, Songs of Syx, Rimworld, Warframe</span></li>
+            <li><span class="label">shows / anime:</span> <span class="fill">JJk, JoJo's, The Ultimatum </span></li>
+            <li><span class="label">music:</span> <span class="fill">Pretty much anything under the sun, TV girl tho</span></li>
+            <li><span class="label">snacks:</span> <span class="fill">Anything chocolate</span></li>
+            <li><span class="label">other:</span> <span class="fill">Paint markers, Redbull</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win" id="updates">
+        <div class="win-title">Updates<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <!-- newest at the top -->
+          <ul class="updates">
+            <li><span class="d">11.23.26</span> new look! everything is purple and pink now &hearts;</li>
+            <li><span class="d">11.23.26</span> gave <a href="mystic-scribe-mage/">The Mystic Scribe Mage</a> its own section</li>
+            <li><span class="d">11.23.26</span> Bleb bleb bleb im a fish now >=@></li>
+            <li><span class="d">11.23.26</span> site opened!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div id="right">
+      <div class="win">
+        <div class="win-title">Calendar<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body" id="calendar"></div>
+      </div>
+
+      <div class="win">
+        <div class="win-title">To-Do<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <ul>
+            <li><s>make a website</s></li>
+            <li>finish said website</li>
+            <li>make a poster</li>
+            <!-- <li><span class="fill">...</span></li> -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="win">
+        <div class="win-title">Visits<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body" style="text-align:center">
+          you've stopped by<br>
+          <span class="counter" id="visits">000001</span><br>
+          time(s)! thank u &hearts;
+        </div>
+      </div>
+
+      <div class="win">
+        <div class="win-title">Links<span class="ctrl"><i>-</i><i>&#9633;</i><i>x</i></span></div>
+        <div class="win-body">
+          <ul>
+            <li><span class="fill"><a href="#">nothing to see here yet ;)</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+</div>
+<script src="layout.js"></script>
+</body>
+</html>

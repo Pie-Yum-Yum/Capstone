@@ -28,6 +28,7 @@ public class DissolveObject : MonoBehaviour, ICheckpointSaveable
     [SerializeField, Range(0f, 1f)] private float dissolveVolume = 0.8f;
     [Tooltip("Silent beyond this distance.")]
     [SerializeField] private float dissolveSoundMaxDistance = 20f;
+    public bool deleteObjAfter = false;
 
     public string SaveId => CheckpointSaveIdUtility.GetStableSaveId(this);
     public bool IsDestroyed => isDestroyed;
@@ -93,6 +94,10 @@ public class DissolveObject : MonoBehaviour, ICheckpointSaveable
             gameObject.SetActive(false);
         }
         isDissolving = false;
+        if(deleteObjAfter == true)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public object CaptureState()
