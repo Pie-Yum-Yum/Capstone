@@ -29,6 +29,13 @@ public class MenuOptions : MonoBehaviour
     public Slider AsciiSlider;
     public GameObject AsciiCurrentValue;
 
+    [Header("Ascii Cell Size")]
+    [Tooltip("Size of each ASCII character cell in pixels. Bigger = chunkier, fewer characters.")]
+    public float asciiCellSize = AsciiCellSizeDefault;
+    [Tooltip("Slider for the cell size. Its On Value Changed should call SliderValueChanged, like the others.")]
+    public Slider AsciiCellSizeSlider;
+    public GameObject AsciiCellSizeCurrentValue;
+
 
     [Header("Fullscreen")]
     public bool isFullscreen;
@@ -84,6 +91,14 @@ public class MenuOptions : MonoBehaviour
     private const float AsciiGammaMin = 0f;
     private const float AsciiGammaMax = 0.5f;
     private static readonly int GammaId = Shader.PropertyToID("_Gamma");
+
+    // The cell size slider drives the shader's _CellSize (pixels per character).
+    private const string AsciiCellSizePrefKey = "Settings.AsciiCellSize";
+    private const float AsciiCellSizeMin = 9.5f;
+    private const float AsciiCellSizeMax = 20f;
+    private const float AsciiCellSizeDefault = 13.1f;
+    private static readonly int CellSizeId = Shader.PropertyToID("_CellSize");
+
     private bool initializingSliders;
 
     private void Awake()
@@ -91,6 +106,7 @@ public class MenuOptions : MonoBehaviour
         ApplySavedAsciiGamma();
     }
 
+    // Applies every saved ASCII setting (gamma and cell size).
     // Also called by PlayerCam on level start, because this object starts inactive and its Awake
     // doesn't run until the settings menu is first opened.
     public void ApplySavedAsciiGamma()
@@ -103,11 +119,14 @@ public class MenuOptions : MonoBehaviour
         float fallback = Mathf.Clamp(asciiMaterial.GetFloat(GammaId), AsciiGammaMin, AsciiGammaMax);
         AsciiAffector = Mathf.Clamp(PlayerPrefs.GetFloat(AsciiGammaPrefKey, fallback), AsciiGammaMin, AsciiGammaMax);
         asciiMaterial.SetFloat(GammaId, AsciiAffector);
+
+        asciiCellSize = Mathf.Clamp(PlayerPrefs.GetFloat(AsciiCellSizePrefKey, AsciiCellSizeDefault), AsciiCellSizeMin, AsciiCellSizeMax);
+        asciiMaterial.SetFloat(CellSizeId, asciiCellSize);
     }
 
 #if UNITY_EDITOR
     // In the Editor, runtime SetFloat writes straight into the Ascii.mat asset.
-    // Put the original back so playing doesn't leave the material modified in git.
+    // Put the originals back so playing doesn't leave the material modified in git.
     private static Material restoringMaterial;
 
     private static void RestoreAsciiMaterialAfterPlayMode(Material material)
@@ -116,10 +135,12 @@ public class MenuOptions : MonoBehaviour
         restoringMaterial = material;
 
         float original = material.GetFloat(GammaId);
+        float originalCellSize = material.GetFloat(CellSizeId);
         void Restore(UnityEditor.PlayModeStateChange change)
         {
             if (change != UnityEditor.PlayModeStateChange.ExitingPlayMode) return;
             material.SetFloat(GammaId, original);
+            material.SetFloat(CellSizeId, originalCellSize);
             restoringMaterial = null;
             UnityEditor.EditorApplication.playModeStateChanged -= Restore;
         }
@@ -153,6 +174,15 @@ public class MenuOptions : MonoBehaviour
             AsciiSlider.SetValueWithoutNotify(AsciiAffector);
             if (AsciiCurrentValue != null) AsciiCurrentValue.GetComponent<TextMeshProUGUI>().text = AsciiAffector.ToString("0.00");
         }
+
+        if (AsciiCellSizeSlider != null)
+        {
+            AsciiCellSizeSlider.wholeNumbers = false;
+            AsciiCellSizeSlider.minValue = AsciiCellSizeMin;
+            AsciiCellSizeSlider.maxValue = AsciiCellSizeMax;
+            AsciiCellSizeSlider.SetValueWithoutNotify(asciiCellSize);
+        }
+        UpdateCellSizeLabel();
 
         if (popupsToggle != null) popupsToggle.SetIsOnWithoutNotify(PromptPopup.PromptsEnabled);
 
@@ -193,6 +223,14 @@ public class MenuOptions : MonoBehaviour
             if (asciiMaterial != null) asciiMaterial.SetFloat(GammaId, AsciiAffector);
         }
 
+        if (AsciiCellSizeSlider != null)
+        {
+            asciiCellSize = AsciiCellSizeSlider.value;
+            PlayerPrefs.SetFloat(AsciiCellSizePrefKey, asciiCellSize);
+            if (asciiMaterial != null) asciiMaterial.SetFloat(CellSizeId, asciiCellSize);
+        }
+        UpdateCellSizeLabel();
+
         VolumeCurrentValue.GetComponent<TextMeshProUGUI>().text = (volumeLvl * 100).ToString("0");
         //BrightnessCurrentValue.GetComponent<TextMeshProUGUI>().text = brightnessLvl.ToString("0");
         SensitivityCurrentValue.GetComponent<TextMeshProUGUI>().text = (sensitivityLvl*100).ToString("0");
@@ -201,6 +239,13 @@ public class MenuOptions : MonoBehaviour
 
     }
        
+    private void UpdateCellSizeLabel()
+    {
+        if (AsciiCellSizeCurrentValue == null) return;
+        TextMeshProUGUI label = AsciiCellSizeCurrentValue.GetComponent<TextMeshProUGUI>();
+        if (label != null) label.text = asciiCellSize.ToString("0.0");
+    }
+
     public void ExitToMenu()
     {
         //load next scene

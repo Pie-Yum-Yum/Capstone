@@ -76,11 +76,15 @@
   Spellbook ──strokes──> GestureRecognizer ($P)          DeathScreen
     │  (costs ink)             │ best match                   │
     v                          v                              v
-  InkManager            SpellEffectManager ──> SpellCaster   GameSaveManager
-                                              ├ Fireball ──> burns Flammable
-                                              ├ Lure ──────> emits sounds
-                                              ├ Lock ──────> locks a door
-                                              └ Eye ───────> SpellMap
+  InkManager            SpellEffectManager               GameSaveManager
+                                |
+                                v     
+                                SpellCaster         
+                                ├ Fireball ──> burns Flammable
+                                ├ Lure ──────> emits sounds
+                                ├ Lock ──────> locks a door
+                                └ Eye ───────> Minimap
+
 
   GameSaveManager <──── every ICheckpointSaveable (doors, pages, ink, map...)
 </pre>
